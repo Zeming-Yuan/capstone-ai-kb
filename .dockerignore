@@ -7,4 +7,5 @@ __pycache__/
 .env
 *.db
 chroma_db/
-data/
+data/docs/
+data/chroma_broken_backup/
