@@ -1,5 +1,5 @@
 from app.database import Base
-from sqlalchemy import Column,Integer,String,DateTime,Text,ForeignKey,func
+from sqlalchemy import Column,Integer,String,DateTime,Text,ForeignKey,func,BigInteger,Boolean
 from sqlalchemy.orm import relationship
 
 class KnowledgeBase(Base):
@@ -42,3 +42,13 @@ class QueryLog(Base):
     chunk_ids = Column(Text,nullable = False)
     latency_ms = Column(Integer,nullable = False)
     created_at = Column(DateTime,server_default=func.now())
+
+class TableRegistry(Base):
+    __tablename__ = "table_registry"
+    id = Column(Integer,primary_key = True,autoincrement = True)
+    table_name = Column(String(100),nullable = False)
+    database_name = Column(String(100),nullable = False)
+    description = Column(Text,nullable = True)
+    row_count = Column(BigInteger,nullable = True,default=0)
+    is_active = Column(Boolean,nullable = True,default=True)  # 1 for active, 0 for inactive
+    created_at = Column(DateTime,server_default=func.now(),nullable=True)
