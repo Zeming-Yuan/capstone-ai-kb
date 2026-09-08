@@ -65,6 +65,9 @@ class VectorStore():
         # 1. 获取所有 chunk 原文
         chunks = self.collection.get()
         chunk_texts = chunks["documents"]
+        # 空集合守卫：BM25Okapi([]) 会除零崩溃（Render 上向量数据缺失时即此症状）
+        if not chunk_texts:
+            return []
         chunk_ids = chunks["ids"]
         chunk_metadatas = chunks["metadatas"]
         id_to_text = dict(zip(chunk_ids, chunk_texts))
