@@ -1,8 +1,6 @@
 # NL2SQL Agent + RAG 双引擎问答系统
 
-> 🎯 一套系统，两个引擎。用户问"上个月销售额多少"→ Agent 生成 SQL 查数据库。用户问"退款流程是什么"→ RAG 检索文档生成回答。**手写 ReAct，不调 LangChain。**
->
-> 📌 正在找 Python 后端 / AI 应用开发岗位，欢迎联系。邮箱见 GitHub profile。
+> 双路径问答系统：统计类问题由 Agent 生成只读 SQL 查询数据库，文档类问题走 RAG 检索并流式生成回答（手写 ReAct 工具调用循环）。
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.139-green)](https://fastapi.tiangolo.com/)
